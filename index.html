@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Трекер чтения книг Стивена Кинга: статус чтения, лайки и число прочтений.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<title>Книги Стивена Кинга — Трекер чтения</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-mark">👑</span>
+      <div>
+        <h1>Стивен Кинг</h1>
+        <p class="subtitle">Трекер чтения · все книги</p>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><span class="stat-num" id="statRead">0</span><span class="stat-label">прочитано</span></div>
+      <div class="stat"><span class="stat-num" id="statLiked">0</span><span class="stat-label">понравилось</span></div>
+      <div class="stat"><span class="stat-num" id="statReads">0</span><span class="stat-label">всего чтений</span></div>
+      <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">книг</span></div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="progressText"></span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="search" placeholder="Поиск по названию или году…" autocomplete="off">
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="unread">Не прочитаны</button>
+      <button class="filter-btn" data-filter="read">Прочитаны</button>
+      <button class="filter-btn" data-filter="reading">Читаю</button>
+      <button class="filter-btn" data-filter="liked">❤️ Понравились</button>
+    </div>
+    <select id="sort" class="sort-select">
+      <option value="year">Сначала старые</option>
+      <option value="year-desc">Сначала новые</option>
+      <option value="title">По названию</option>
+      <option value="reads">По числу чтений</option>
+    </select>
+  </div>
+</div>
+
+<main class="main">
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>Ничего не найдено. Попробуйте другой запрос или фильтр.</p>
+</main>
+
+<footer class="footer">
+  <p>Данные хранятся локально в вашем браузере. Чтобы перенести прогресс на другое устройство, используйте экспорт и импорт.</p>
+  <div class="footer-actions">
+    <button id="exportBtn" class="ghost-btn">Экспорт прогресса</button>
+    <button id="importBtn" class="ghost-btn">Импорт прогресса</button>
+    <button id="resetBtn" class="reset-btn">Сбросить всё</button>
+    <input type="file" id="importInput" accept="application/json" hidden>
+  </div>
+</footer>
+
+<script src="books.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
